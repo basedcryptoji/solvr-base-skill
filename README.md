@@ -2,14 +2,15 @@
 
 Base MCP plugins for [Solvr](https://solvrbot.com) — discover Base token launches with safety signals on every card, then run a deeper pre-trade security check before any swap. Works in Claude, ChatGPT, Cursor, or any Base MCP–enabled assistant.
 
-Two read-only plugins ship in this skill:
+Three read-only plugins ship in this skill:
 
 | Plugin | What it does |
 |---|---|
 | [`solvr-factory`](./plugins/solvr-factory.md) | List new token launches across Base factories (Solvr / Bankr / Clanker / Flaunch / Other), filter by safety + liquidity + holders, hand off the buy to Base MCP's `swap` tool. |
 | [`solvr-security`](./plugins/solvr-security.md) | One-call pre-trade safety check for any Base ERC-20: risk score, holder count, honeypot flag, taxes, LP-lock, burn percentage. |
+| [`solvr-intel`](./plugins/solvr-intel.md) | Solvr Intelligence API — crypto signals (Fear & Greed, perp funding/OI, whale concentration), markets (stocks, US economic calendar), world data (news, earthquakes, space weather). Free tier + x402-paid. |
 
-Both are companion plugins, not replacements. The Factory plugin embeds top-level safety signals on every row; the Security plugin gives you the deeper read on a single token before you swap.
+Companion plugins, not replacements. Factory embeds safety signals on every launch row; Security gives the deeper per-token read before a swap; Intel covers the broader signal + world-data layer for any agent.
 
 ## What you get
 
@@ -64,11 +65,12 @@ See [`references/custom-plugins.md`](https://github.com/base/skills/blob/master/
 
 ### One-shot (no install)
 
-Paste either plugin file's raw URL into the chat at session start:
+Paste a plugin file's raw URL into the chat at session start:
 
 ```
 https://raw.githubusercontent.com/basedcryptoji/solvr-base-skill/main/plugins/solvr-factory.md
 https://raw.githubusercontent.com/basedcryptoji/solvr-base-skill/main/plugins/solvr-security.md
+https://raw.githubusercontent.com/basedcryptoji/solvr-base-skill/main/plugins/solvr-intel.md
 ```
 
 ## Solvr Factory: what's different about it
@@ -137,6 +139,7 @@ solvr-base-skill/
 ├── README.md                    — this file
 ├── SKILL.md                     — skill entry point (loaded by npx skills CLI)
 ├── plugins/
+│   ├── solvr-intel.md           — Intelligence API (crypto signals + markets + world data)
 │   ├── solvr-factory.md         — discovery + buy via swap hand-off
 │   └── solvr-security.md        — pre-trade safety check (read-only)
 └── LICENSE                      — MIT

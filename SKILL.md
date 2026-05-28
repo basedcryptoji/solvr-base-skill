@@ -11,12 +11,13 @@ Solvr is the safer discovery layer for Base. This skill adds two read-only plugi
 
 ## What this skill does
 
-Loads two Base MCP plugins:
+Loads three Base MCP plugins:
 
 - **[`solvr-factory`](./plugins/solvr-factory.md)** — list / search / filter token launches across all Base factories, with cached security signals (risk score, holders, honeypot, burn %) on every row. Hand off the actual buy to Base MCP's native `swap` tool.
 - **[`solvr-security`](./plugins/solvr-security.md)** — one-call pre-trade safety check for any Base ERC-20 (indexed or not). Risk score, holder count, honeypot, taxes, LP-lock, burn percentage.
+- **[`solvr-intel`](./plugins/solvr-intel.md)** — Solvr Intelligence API: crypto signals (Fear & Greed, perp funding/OI, whale concentration), markets (stocks, US economic calendar), and world data (news, earthquakes, space weather). Free tier + x402-paid beyond.
 
-All read endpoints are GET on `https://api.solvrbot.com`. No auth, no wallet, no transactions — except for the optional buy hand-off via Base MCP's standard `swap` tool.
+The factory + security plugins use free `/api/dex/*` GET endpoints (no auth, no wallet). The intel plugin uses the `/api/v1/*` Intelligence API (free daily quota, then x402 USDC on Base or $SOLVR stake for higher limits). The only transaction surface is the optional buy hand-off (factory) and the optional x402 micropayment (intel) — both through Base MCP's standard flow.
 
 ## Try it once installed
 
